@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Voyage Coordinator</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=13">
+</head>
+
+<body>
+
+    <!-- LOGIN VIEW (Profile Picker) -->
+    <div id="loginView" class="login-container">
+        <div class="login-content">
+            <h1 class="login-title">Welcome Aboard</h1>
+            <p class="login-subtitle"></p>
+            <div id="loginGrid" class="login-grid">
+                <!-- Javascript will populate this -->
+            </div>
+            <div id="loginFooter"></div>
+        </div>
+    </div>
+
+    <!-- APP VIEW (Main Dashboard) -->
+    <div id="appView" style="display: none;">
+        <header>
+            <div class="header-top">
+                <div>
+                    <span class="trip-name">Princess Adventure</span>
+                    <h1>Cruise Coordinator</h1>
+                </div>
+                <!-- Profile & Switch Btn -->
+                <div style="display:flex; align-items:center;">
+                    <div class="profile-btn" onclick="window.app.openProfileModal()">
+                        <span id="profileName">Profile</span>
+                        <i class="fas fa-pencil-alt" style="font-size: 0.8rem; opacity: 0.7; margin-left: 6px;"></i>
+                    </div>
+                    <!-- Switch User Icon -->
+                    <div class="switch-btn" onclick="window.app.switchUser()">
+                        <i class="fas fa-exchange-alt"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="day-scroller">
+                <button class="day-tab active" onclick="window.app.setDay(1)">Day 1</button>
+                <button class="day-tab" onclick="window.app.setDay(2)">Day 2</button>
+                <button class="day-tab" onclick="window.app.setDay(3)">Day 3</button>
+                <button class="day-tab" onclick="window.app.setDay(4)">Day 4</button>
+                <button class="day-tab" onclick="window.app.setDay(5)">Day 5</button>
+                <button class="day-tab" onclick="window.app.setDay(6)">Day 6</button>
+                <button class="day-tab" onclick="window.app.setDay(7)">Day 7</button>
+                <button class="day-tab" onclick="window.app.setDay(8)">Day 8</button>
+            </div>
+
+            <div id="dayInfoContainer" style="margin-top: 12px;"></div>
+        </header>
+
+        <main class="container">
+            <!-- Bat Signal -->
+            <h2><i class="fas fa-users"></i> Crew Status</h2>
+            <div class="status-grid" id="statusGrid">
+                <!-- JS populated -->
+            </div>
+
+            <!-- Agenda -->
+            <h2><i class="fas fa-calendar-alt"></i> Shared Timeline</h2>
+            <div class="timeline" id="agendaList">
+                <!-- JS populated -->
+            </div>
+
+            <!-- Directory -->
+            <h2><i class="fas fa-address-book"></i> Cabin Directory</h2>
+            <div class="directory-list" id="directoryList">
+                <!-- JS populated -->
+            </div>
+        </main>
+    </div>
+
+    <!-- STATUS CONTROLS (Updated) -->
+    <div class="status-controls">
+        <div class="control-chip chat-chip" onclick="app.openChat()">
+            <i class="fas fa-comments"></i> Chat
+            <span id="chatUnreadBadge" class="chat-unread-badge-inline" style="display:none;">0</span>
+        </div>
+        <div class="control-chip" data-status="pool" onclick="app.setStatus('pool')"><i class="fas fa-swimmer"></i> Pool
+        </div>
+        <div class="control-chip" data-status="food" onclick="app.setStatus('food')"><i class="fas fa-utensils"></i>
+            Dining</div>
+        <div class="control-chip" data-status="cabin" onclick="app.setStatus('cabin')"><i class="fas fa-bed"></i> In
+            Cabin</div>
+        <div class="control-chip more-btn" onclick="app.openStatusModal()"><i class="fas fa-th"></i> More...</div>
+    </div>
+
+    <!-- STATUS PICKER MODAL -->
+    <div class="modal-overlay" id="statusModalOverlay">
+        <div class="modal">
+            <h3 style="margin: 0 0 20px 0;">Update Status</h3>
+
+            <div class="status-picker-grid" id="statusModalGrid">
+                <!-- JS Populated -->
+            </div>
+
+            <div class="btn-row">
+                <button class="btn btn-cancel" onclick="app.closeStatusModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAB -->
+    <button class="fab-btn" onclick="window.app.openModal()">
+        <i class="fas fa-plus"></i>
+        <span>Add Event</span>
+    </button>
+
+    <!-- ADD EVENT MODAL -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <h3 style="margin: 0 0 20px 0;" id="modalTitle">Add Event</h3>
+
+            <div class="form-group">
+                <label class="form-label">What?</label>
+                <input type="text" class="form-input" id="inputTitle" placeholder="e.g. Pizza Party">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">When?</label>
+                <input type="time" class="form-input" id="inputTime" value="12:00">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Where?</label>
+                <input type="text" class="form-input" id="inputLoc" placeholder="e.g. Sorrento's Deck 5">
+            </div>
+
+            <div class="btn-row">
+                <button class="btn btn-cancel" onclick="app.closeModal()">Cancel</button>
+                <button class="btn btn-save" onclick="app.saveEvent()">Save</button>
+            </div>
+
+            <button class="btn btn-delete" id="btnDelete" onclick="app.deleteEvent()" style="display: none;">Delete
+                Event</button>
+        </div>
+    </div>
+
+    <!-- PROFILE MODAL -->
+    <div class="modal-overlay" id="profileModalOverlay">
+        <div class="modal">
+            <h3 style="margin: 0 0 20px 0;">My Profile</h3>
+
+            <div class="form-group">
+                <label class="form-label">Family Name</label>
+                <input type="text" class="form-input" id="profName">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Deck(s)</label>
+                <input type="text" class="form-input" id="profDeck" placeholder="e.g. 12">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Cabin Number(s)</label>
+                <input type="text" class="form-input" id="profCabin" placeholder="e.g. 1204, 1206">
+                <div style="font-size:0.75rem; color:var(--text-dim); margin-top:4px;">Separate multiple cabins with
+                    commas</div>
+            </div>
+
+            <div class="btn-row">
+                <button class="btn btn-cancel" onclick="app.closeProfileModal()">Cancel</button>
+                <button class="btn btn-save" onclick="app.saveProfile()">Update</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- DAY INFO MODAL (ADMIN) -->
+    <div class="modal-overlay" id="dayModalOverlay">
+        <div class="modal">
+            <h3 style="margin: 0 0 20px 0;">Edit Day Info</h3>
+
+            <div class="form-group">
+                <label class="form-label">Title (Port Name)</label>
+                <input type="text" class="form-input" id="dayTitle">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Type</label>
+                <select class="form-input" id="dayType" style="background:rgba(255,255,255,0.1); color:white;">
+                    <option value="sea" style="color:black;">Day at Sea</option>
+                    <option value="port" style="color:black;">Port Day</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Schedule (All Aboard)</label>
+                <input type="text" class="form-input" id="dayTimes" placeholder="e.g. 8:00 AM - 5:00 PM">
+            </div>
+
+            <div class="btn-row">
+                <button class="btn btn-cancel" onclick="app.closeDayModal()">Cancel</button>
+                <button class="btn btn-save" onclick="app.saveDayInfo()">Update</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CHAT MODAL -->
+    <div class="modal-overlay" id="chatOverlay">
+        <div class="chat-modal">
+            <!-- Header -->
+            <div class="chat-header">
+                <div>
+                    <h3 style="margin:0; font-size:1.1rem;">Cruise Chat</h3>
+                    <p style="margin:4px 0 0 0; font-size:0.75rem; opacity:0.7;">All Families</p>
+                </div>
+                <button class="chat-close-btn" onclick="window.app.closeChat()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <!-- Message List -->
+            <div class="chat-message-list" id="chatMessageList">
+                <!-- JS populated -->
+            </div>
+
+            <!-- Input -->
+            <div class="chat-input-container">
+                <input type="text" class="chat-input" id="chatInput" placeholder="Type a message..."
+                    onkeypress="if(event.key==='Enter') window.app.sendMessage()">
+                <button class="chat-send-btn" onclick="window.app.sendMessage()">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- App Logic (Module for Firebase Imports) -->
+    <script type="module" src="app.js?v=13"></script>
+</body>
+
+</html>

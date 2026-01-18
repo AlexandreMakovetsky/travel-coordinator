@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>User Guide - Cruise Coordinator</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=5">
+    <style>
+        /* Guide Specific Overrides */
+        body {
+            padding-bottom: 40px;
+        }
+
+        .guide-header {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(0, 0, 0, 0.2);
+            margin-bottom: 20px;
+        }
+
+        .guide-section {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(12px);
+        }
+
+        .guide-step {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 20px;
+            align-items: flex-start;
+        }
+
+        .step-number {
+            background: var(--accent-primary);
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .step-content h3 {
+            margin: 0 0 8px 0;
+            font-size: 1.1rem;
+            color: #fff;
+        }
+
+        .step-content p {
+            margin: 0;
+            font-size: 0.95rem;
+            color: var(--text-dim);
+            line-height: 1.5;
+        }
+
+        .icon-demo {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            margin: 0 4px;
+            vertical-align: middle;
+        }
+
+        .highlight {
+            color: var(--accent-secondary);
+            font-weight: 700;
+        }
+
+        .guide-back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="guide-header">
+        <a href="index.html" class="guide-back-btn"><i class="fas fa-arrow-left"></i> Back to App</a>
+        <i class="fas fa-life-ring" style="font-size: 3rem; color: var(--accent-secondary); margin-bottom: 16px;"></i>
+        <h1>How to Use<br>Cruise Coordinator</h1>
+        <p style="color: var(--text-dim); margin-top: 8px;">Your pocket guide to surviving the family trip.</p>
+    </div>
+
+    <div class="container">
+
+        <!-- SECTION 1: BAT SIGNAL -->
+        <div class="guide-section">
+            <h2><i class="fas fa-bullhorn"></i> The "Bat Signal"</h2>
+            <p style="color: var(--text-dim); margin-bottom: 24px;">Let the family know where you are or what you're
+                doing without sending a million texts.</p>
+
+            <div class="guide-step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>Set Your Status</h3>
+                    <p>At the bottom of the screen, tap any button like
+                        <span class="highlight"><i class="fas fa-swimmer"></i> Pool</span> or
+                        <span class="highlight"><i class="fas fa-utensils"></i> Dining</span>.
+                        Your card will instantly update for everyone to see.
+                    </p>
+                </div>
+            </div>
+
+            <div class="guide-step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>Find More Options</h3>
+                    <p>Don't see what you're doing? Tap the
+                        <span class="highlight"><i class="fas fa-th"></i> More...</span> button to open the full menu.
+                        You'll find options for
+                        <span class="highlight">Casino</span>,
+                        <span class="highlight">Gym</span>,
+                        <span class="highlight">Theater</span>, and more.
+                    </p>
+                </div>
+            </div>
+
+            <div class="guide-step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>Go "Incognito"</h3>
+                    <p>Want to disappear for a bit? Calculate a reset? Select
+                        <span class="highlight"><i class="fas fa-user-secret"></i> Hiding</span> from the "More" menu.
+                        This tells everyone you are officially off the grid.
+                    </p>
+                </div>
+            </div>
+
+            <div class="guide-step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h3>Default State</h3>
+                    <p>If you haven't selected anything, you'll show as
+                        <span class="highlight"><i class="fas fa-ship"></i> On Board</span>. This just means you're
+                        around, but not doing anything specific.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 2: EVENTS -->
+        <div class="guide-section">
+            <h2><i class="fas fa-calendar-alt"></i> Shared Events</h2>
+            <p style="color: var(--text-dim); margin-bottom: 24px;">Coordinate dinners, shows, and meetups.</p>
+
+            <div class="guide-step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>Join an Event</h3>
+                    <p>See something you like? Tap the <span class="highlight">Join</span> button on any event card.
+                        Your avatar will appear in the attendee list, so others know you're coming.</p>
+                </div>
+            </div>
+
+            <div class="guide-step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>Add an Event</h3>
+                    <p>Tap the big pink <span class="highlight"><i class="fas fa-plus"></i> Add Event</span> button to
+                        create a new plan. Give it a title, time, and location (e.g., "Pizza @ Deck 5").</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 3: DIRECTORY -->
+        <div class="guide-section">
+            <h2><i class="fas fa-address-book"></i> Cabin Directory</h2>
+
+            <div class="guide-step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>Find a Room</h3>
+                    <p>Forgot where Aunt Linda is staying? Scroll down to the <strong>Directory</strong> to see
+                        everyone's Deck and Cabin number listed clearly.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 4: UPDATING INFO -->
+        <div class="guide-section">
+            <h2><i class="fas fa-id-card"></i> Updating Your Info</h2>
+
+            <div class="guide-step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>Edit Profile</h3>
+                    <p>Moved cabins? Tap your <strong>Family Name</strong> button (with the <i
+                            class="fas fa-pencil-alt"></i> icon)
+                        at the top of the header to edit your <strong>Cabin Number</strong> and <strong>Deck</strong>.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 40px; opacity: 0.5; font-size: 0.8rem;">
+            <p>Built with ❤️ for the Family</p>
+        </div>
+
+    </div>
+
+</body>
+
+</html>
