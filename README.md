@@ -26,4 +26,4 @@ When you are ready for the rest of the group to see your code changes (e.g., you
 ./deploy_app.command
 ```
 *   This builds and uploads your HTML/JS/CSS to Firebase Hosting.
-*   **Production URL:** [https://cruise-6b31e.web.app](https://cruise-6b31e.web.app)
+*   **Production URL:** 
